@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduGuard AI — Student Dropout Early-Warning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Subtle ambient academic backdrop -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <path d="M18 9L6 15L18 21L30 15L18 9Z" fill="#fff" />
+            <path d="M11 18V23.5C11 25.5 14.1 27.5 18 27.5C21.9 27.5 25 25.5 25 23.5V18L18 21.5L11 18Z" fill="#CCFBF1" />
+            <path d="M29 15.5V22.5" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" />
+            <circle cx="29" cy="23.5" r="1.6" fill="#FCD34D" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0F2942" />
+                <stop offset="1" stop-color="#0D9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>EduGuard <em>AI</em></strong>
+          <small>Student Success Platform</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <button class="nav-link active" data-nav="home">Overview</button>
+        <button class="nav-link" data-nav="predict">Predict Risk</button>
+        <button class="nav-link" data-nav="batch">Batch Screen</button>
+        <button class="nav-link" data-nav="insights">Model Insights</button>
+        <button class="nav-link" data-nav="retrain">Upload &amp; Retrain</button>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="source-pill" id="sourcePill" title="Dataset powering the live model">
+          <span class="dot"></span>
+          <span id="sourcePillText">Loading...</span>
+        </span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Global Mode Bar -->
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-bar-label">
+        <svg viewBox="0 0 20 20" fill="currentColor" class="inline-icon">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+        </svg>
+        <span id="modeBarText">Mode: <strong>Full Model</strong> (includes Final GPA)</span>
+      </div>
+      <div class="mode-segmented" role="group" aria-label="Prediction mode">
+        <button class="mode-seg-btn active" data-mode="full">Full Model</button>
+        <button class="mode-seg-btn" data-mode="early">Early-Warning <span class="tag-mini">No Final GPA</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main SPA Content -->
+  <main class="container">
+    <!-- ==================== PAGE 1: HOME / OVERVIEW ==================== -->
+    <section class="page active" id="page-home">
+      <div class="hero card-hero">
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-badge reveal-stagger">
+            <span class="pulse-dot"></span>
+            Explainable Education Analytics &bull; Dropout Early-Warning
+          </div>
+          <h1 class="hero-title reveal-stagger">
+            Catch at-risk students<br />
+            <span class="accent-gradient">before they slip away.</span>
+          </h1>
+          <p class="hero-subtitle reveal-stagger">
+            EduGuard AI transforms attendance, academic performance, workload, wellbeing, and financial signals into clear, explainable dropout risk predictions — empowering advisors to act early and keep more learners on track to graduate.
+          </p>
+          <div class="hero-ctas reveal-stagger">
+            <button class="btn btn-primary btn-lg" data-nav="predict">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/></svg>
+              Try Live Predictor
+            </button>
+            <button class="btn btn-secondary btn-lg" data-nav="insights">
+              Explore Model Comparison
+            </button>
+          </div>
+          <div class="hero-highlights reveal-stagger">
+            <span><strong>8</strong> ML Algorithms Compared</span>
+            <span>&bull;</span>
+            <span><strong>Full vs. Early</strong> Leakage Check</span>
+            <span>&bull;</span>
+            <span><strong>CSV</strong> Batch Screening</span>
+          </div>
+        </div>
+
+        <!-- Animated Academic SVG Illustration -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-stage">
+            <svg class="hero-svg" viewBox="0 0 420 360" fill="none">
+              <defs>
+                <linearGradient id="cardGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#FFFFFF" />
+                  <stop offset="1" stop-color="#F0FDFA" />
+                </linearGradient>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop stop-color="#0D9488" />
+                  <stop offset="1" stop-color="#38BDF8" />
+                </linearGradient>
+                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F2942" flood-opacity="0.12" />
+                </filter>
+              </defs>
+
+              <!-- Orbit rings -->
+              <circle cx="210" cy="180" r="142" stroke="#CBD5E1" stroke-dasharray="5 7" stroke-width="1.5" class="spin-slow" />
+              <circle cx="210" cy="180" r="106" stroke="#99F6E4" stroke-width="1.5" opacity="0.8" />
+
+              <!-- Floating main dashboard card -->
+              <g class="float-main" filter="url(#softShadow)">
+                <rect x="78" y="82" width="264" height="196" rx="22" fill="url(#cardGrad1)" stroke="#E2E8F0" stroke-width="1.5" />
+                <circle cx="104" cy="108" r="5" fill="#F87171" />
+                <circle cx="120" cy="108" r="5" fill="#FBBF24" />
+                <circle cx="136" cy="108" r="5" fill="#2DD4BF" />
+                <rect x="160" y="102" width="110" height="12" rx="6" fill="#E2E8F0" />
+
+                <!-- Mini student success curve -->
+                <path d="M104 222 C142 214, 160 190, 198 178 C236 166, 260 132, 314 128" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round" class="draw-path" />
+                <path d="M104 222 C142 214, 160 190, 198 178 C236 166, 260 132, 314 128 L314 238 L104 238 Z" fill="url(#lineGrad)" opacity="0.12" />
+
+                <circle cx="198" cy="178" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="3" class="pulse-ring" />
+                <circle cx="314" cy="128" r="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="3" />
+
+                <!-- Bottom metrics strip -->
+                <rect x="104" y="246" width="68" height="14" rx="7" fill="#0F2942" opacity="0.12" />
+                <rect x="184" y="246" width="54" height="14" rx="7" fill="#0D9488" opacity="0.22" />
+                <rect x="250" y="246" width="64" height="14" rx="7" fill="#F59E0B" opacity="0.25" />
+              </g>
+
+              <!-- Floating graduation cap badge -->
+              <g class="float-chip-1" filter="url(#softShadow)">
+                <rect x="26" y="48" width="128" height="54" rx="16" fill="#0F2942" />
+                <path d="M52 67L40 73L52 79L64 73L52 67Z" fill="#5EEAD4" />
+                <path d="M45 76V81.5C45 83 48.1 84.5 52 84.5C55.9 84.5 59 83 59 81.5V76L52 79.5L45 76Z" fill="#CCFBF1" />
+                <text id="heroRecallValue" x="72" y="72" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">85.0%</text>
+                <text x="72" y="86" fill="#99F6E4" font-size="9.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">Dropout Recall</text>
+              </g>
+
+              <!-- Floating advisor alert chip -->
+              <g class="float-chip-2" filter="url(#softShadow)">
+                <rect x="252" y="256" width="144" height="58" rx="16" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" />
+                <circle cx="279" cy="285" r="14" fill="#E6F7F5" />
+                <path d="M273 285L277.5 289.5L286 280.5" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="301" y="281" fill="#0F2942" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Early Support</text>
+                <text x="301" y="295" fill="#64748B" font-size="9.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">Advisor Notified</text>
+              </g>
+
+              <!-- Floating orbiting node dots -->
+              <circle cx="352" cy="86" r="10" fill="#FDE68A" class="float-dot" />
+              <circle cx="62" cy="272" r="8" fill="#99F6E4" class="float-dot-delayed" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">Students Analyzed</span>
+            <strong class="kpi-value" id="kpiTotalStudents">—</strong>
+            <span class="kpi-sub" id="kpiDropoutRate">Calculating dropout rate…</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon navy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">Best ROC-AUC</span>
+            <strong class="kpi-value" id="kpiBestAuc">—</strong>
+            <span class="kpi-sub" id="kpiBestAucModel">Logistic Regression</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">Dropout Recall (LR)</span>
+            <strong class="kpi-value" id="kpiLrRecall">—</strong>
+            <span class="kpi-sub">Safety-net detection rate</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon coral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">Best F1 Balance (GB)</span>
+            <strong class="kpi-value" id="kpiGbF1">—</strong>
+            <span class="kpi-sub">Precision / Recall balance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>How EduGuard Supports Educators</h2>
+          <p>From raw academic records to timely, compassionate student outreach in three steps.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <div class="step-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Capture Real Signals</h3>
+            <p>Combine attendance, GPA, study hours, LMS logins, job workload, stress index, and tuition debt — automatically scaled and encoded without data leakage.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <div class="step-icon navy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-3 3 2 4-5"/></svg>
+            </div>
+            <h3>Predict &amp; Explain Risk</h3>
+            <p>Choose between <strong>Logistic Regression</strong> (catches more dropouts) and <strong>Gradient Boosting</strong> (fewer false alarms), with exact per-student driver bars.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <div class="step-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Act Early with Care</h3>
+            <p>Receive tailored recommendations — peer tutoring, financial aid review, attendance check-ins, or stress counseling — matched to each student’s top risk factor.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Program Rates + Top Factors Preview -->
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Dropout Rate by Academic Program</h3>
+              <p>Observed baseline rates across departments in the active dataset.</p>
+            </div>
+          </div>
+          <div id="programBars" class="bars-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Top Predictive Signals</h3>
+              <p id="overviewDriverNote">Strongest Logistic Regression drivers in the current mode.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-nav="insights">Full Analysis &rarr;</button>
+          </div>
+          <div id="overviewFactorBars" class="bars-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: PREDICT STUDENT RISK ==================== -->
+    <section class="page" id="page-predict">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Individual Assessment</span>
+          <h2>Predict Student Dropout Risk</h2>
+          <p>Adjust any academic, wellbeing, or financial indicator below — or pick a student persona to see instant animated predictions.</p>
+        </div>
+        <div class="persona-strip" id="personaStrip"></div>
+      </div>
+
+      <div class="predict-layout">
+        <!-- Left: Form Controls -->
+        <div class="panel predict-form-panel">
+          <div class="model-choice-bar">
+            <span class="choice-label">Active Algorithm:</span>
+            <div class="choice-pills">
+              <button class="choice-pill active" data-model="lr">Logistic Regression <small>Best Recall</small></button>
+              <button class="choice-pill" data-model="gb">Gradient Boosting <small>Best Balance</small></button>
+            </div>
+          </div>
+
+          <form id="predictForm" novalidate>
+            <!-- Group 1: Student Profile -->
+            <div class="form-group-block">
+              <h4 class="group-title">
+                <span class="group-dot navy"></span>
+                Student Profile
+              </h4>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Academic Program</span>
+                  <select id="inp_program" name="program"></select>
+                </label>
+                <label class="field">
+                  <span>Gender</span>
+                  <select id="inp_gender" name="gender"></select>
+                </label>
+                <label class="field">
+                  <span>Age at Enrollment <strong class="val-pill" id="val_age_at_enrollment">19</strong></span>
+                  <input type="range" id="inp_age_at_enrollment" name="age_at_enrollment" min="17" max="35" step="1" value="19" />
+                </label>
+                <div class="field toggle-stack">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="inp_international" name="international" />
+                    <span>International Student</span>
+                  </label>
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="inp_scholarship" name="scholarship" />
+                    <span>Has Scholarship</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2: Academic Indicators -->
+            <div class="form-group-block">
+              <h4 class="group-title">
+                <span class="group-dot teal"></span>
+                Academic Performance &amp; Habits
+              </h4>
+              <div class="form-grid-2">
+                <label class="field final-gpa-field" id="finalGpaWrap">
+                  <span>Final GPA (0–4.0) <strong class="val-pill highlight" id="val_final_gpa">3.10</strong></span>
+                  <input type="range" id="inp_final_gpa" name="final_gpa" min="0.5" max="4.0" step="0.01" value="3.10" />
+                  <small class="field-hint">Top driver in Full Model; hidden in Early-Warning mode.</small>
+                </label>
+                <label class="field">
+                  <span>High School GPA <strong class="val-pill" id="val_high_school_gpa">3.15</strong></span>
+                  <input type="range" id="inp_high_school_gpa" name="high_school_gpa" min="1.5" max="4.0" step="0.01" value="3.15" />
+                </label>
+                <label class="field">
+                  <span>Attendance (%) <strong class="val-pill" id="val_attendance_pct">82.0%</strong></span>
+                  <input type="range" id="inp_attendance_pct" name="attendance_pct" min="30" max="100" step="0.5" value="82.0" />
+                </label>
+                <label class="field">
+                  <span>Admission Score <strong class="val-pill" id="val_admission_score">72</strong></span>
+                  <input type="range" id="inp_admission_score" name="admission_score" min="40" max="100" step="1" value="72" />
+                </label>
+                <label class="field">
+                  <span>Study Hours / Week <strong class="val-pill" id="val_study_hours_week">11.5</strong></span>
+                  <input type="range" id="inp_study_hours_week" name="study_hours_week" min="0" max="30" step="0.5" value="11.5" />
+                </label>
+                <label class="field">
+                  <span>LMS Logins / Week <strong class="val-pill" id="val_lms_logins_week">6.0</strong></span>
+                  <input type="range" id="inp_lms_logins_week" name="lms_logins_week" min="0" max="20" step="0.1" value="6.0" />
+                </label>
+                <label class="field">
+                  <span>AI Tool Hours / Week <strong class="val-pill" id="val_ai_tool_hours_week">2.0</strong></span>
+                  <input type="range" id="inp_ai_tool_hours_week" name="ai_tool_hours_week" min="0" max="12" step="0.1" value="2.0" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 3: Wellbeing & Financial -->
+            <div class="form-group-block">
+              <h4 class="group-title">
+                <span class="group-dot amber"></span>
+                Wellbeing, Commute &amp; Financial Signals
+              </h4>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Part-Time Job Hours / Wk <strong class="val-pill" id="val_part_time_job_hours">8</strong></span>
+                  <input type="range" id="inp_part_time_job_hours" name="part_time_job_hours" min="0" max="40" step="1" value="8" />
+                </label>
+                <label class="field">
+                  <span>Stress Index (1–10) <strong class="val-pill" id="val_stress_index">5.2</strong></span>
+                  <input type="range" id="inp_stress_index" name="stress_index" min="1" max="10" step="0.1" value="5.2" />
+                </label>
+                <label class="field">
+                  <span>Commute Distance (km) <strong class="val-pill" id="val_commute_km">8.5</strong></span>
+                  <input type="range" id="inp_commute_km" name="commute_km" min="0" max="45" step="0.5" value="8.5" />
+                </label>
+                <label class="field">
+                  <span>Financial Aid ($k) <strong class="val-pill" id="val_financial_aid_usd_k">$6.0k</strong></span>
+                  <input type="range" id="inp_financial_aid_usd_k" name="financial_aid_usd_k" min="0" max="20" step="0.1" value="6.0" />
+                </label>
+                <div class="field">
+                  <label class="toggle-chip danger-tint">
+                    <input type="checkbox" id="inp_tuition_debt" name="tuition_debt" />
+                    <span>Has Unpaid Tuition Debt</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+                Analyze Dropout Risk
+              </button>
+              <span class="auto-update-note">
+                <span class="pulse-dot small"></span> Live updates as you adjust sliders
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Result Dashboard -->
+        <aside class="predict-result-col">
+          <div class="panel gauge-panel" id="gaugePanel">
+            <div class="gauge-top">
+              <span class="risk-badge low" id="riskBadge">Low Risk</span>
+              <span class="model-tag" id="resultModelTag">Logistic Regression</span>
+            </div>
+
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 260 165" class="gauge-svg" aria-label="Dropout probability gauge">
+                <defs>
+                  <linearGradient id="gaugeLow" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#0D9488" />
+                    <stop offset="1" stop-color="#2DD4BF" />
+                  </linearGradient>
+                  <linearGradient id="gaugeMed" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#D97706" />
+                    <stop offset="1" stop-color="#FBBF24" />
+                  </linearGradient>
+                  <linearGradient id="gaugeHigh" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#B91C1C" />
+                    <stop offset="1" stop-color="#F87171" />
+                  </linearGradient>
+                </defs>
+                <!-- Background track -->
+                <path d="M 30 140 A 100 100 0 0 1 230 140" fill="none" stroke="#E2E8F0" stroke-width="20" stroke-linecap="round" />
+                <!-- Active arc -->
+                <path id="gaugeArc" d="M 30 140 A 100 100 0 0 1 230 140" fill="none" stroke="url(#gaugeLow)" stroke-width="20" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                <!-- Threshold tick -->
+                <line id="threshTick" x1="130" y1="24" x2="130" y2="52" stroke="#0F2942" stroke-width="3" stroke-linecap="round" />
+                <text x="130" y="122" text-anchor="middle" class="gauge-number" id="gaugePercent">0.0%</text>
+                <text x="130" y="145" text-anchor="middle" class="gauge-caption">Dropout Probability</text>
+              </svg>
+            </div>
+
+            <div class="decision-strip" id="decisionStrip">
+              <span>Alert Status: <strong id="decisionLabel">No Alert</strong></span>
+              <span>Flag at: <strong id="threshValLabel">50%</strong></span>
+            </div>
+
+            <div class="threshold-box">
+              <label for="thresholdSlider">
+                <span>Decision Threshold</span>
+                <small>Lower = catch more dropouts</small>
+              </label>
+              <input type="range" id="thresholdSlider" min="0.15" max="0.85" step="0.01" value="0.50" />
+            </div>
+
+            <div class="model-compare-mini">
+              <div class="mini-box">
+                <span>Logistic Reg.</span>
+                <strong id="compareLrPct">—</strong>
+              </div>
+              <div class="mini-box">
+                <span>Gradient Boost</span>
+                <strong id="compareGbPct">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <div>
+                <h3>Why This Score?</h3>
+                <p>Student-specific feature push (LR log-odds).</p>
+              </div>
+            </div>
+            <div id="localFactors" class="diverging-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <div>
+                <h3>Recommended Action Plan</h3>
+                <p>Practical next steps for an academic advisor.</p>
+              </div>
+            </div>
+            <div id="recommendationsList" class="recs-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: BATCH SCREENING ==================== -->
+    <section class="page" id="page-batch">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Cohort Screening</span>
+          <h2>Batch Student Risk Screening</h2>
+          <p>Upload a CSV file of students to score an entire cohort at once, spot high-risk clusters, and export your advisor watchlist.</p>
+        </div>
+        <a href="/api/sample-csv" class="btn btn-secondary" download>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v7.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 11.586V4a1 1 0 011-1zM4 15a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z"/></svg>
+          Download Sample CSV (60 Students)
+        </a>
+      </div>
+
+      <div class="panel upload-panel">
+        <div class="dropzone" id="batchDropzone">
+          <input type="file" id="batchFileInput" accept=".csv" hidden />
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M14 34a8 8 0 01-1.5-15.85A11 11 0 0134 15a7 7 0 011 13.9" stroke-linecap="round" />
+              <path d="M24 38V22m0 0l-6 6m6-6l6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Drop your student CSV here</h3>
+          <p>or <button type="button" class="link-btn" id="batchBrowseBtn">browse your computer</button> &bull; uses active mode &amp; algorithm</p>
+          <div class="batch-controls">
+            <label>Model:
+              <select id="batchModelSelect">
+                <option value="lr">Logistic Regression (Best Recall)</option>
+                <option value="gb">Gradient Boosting (Best Balance)</option>
+              </select>
+            </label>
+            <label>Alert Threshold:
+              <input type="number" id="batchThresholdInput" min="0.1" max="0.9" step="0.05" value="0.50" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="batchResultsArea" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-body">
+              <span class="kpi-label">Total Screened</span>
+              <strong class="kpi-value" id="batchTotal">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-body">
+              <span class="kpi-label">High Risk</span>
+              <strong class="kpi-value text-danger" id="batchHigh">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-body">
+              <span class="kpi-label">Moderate Watch</span>
+              <strong class="kpi-value text-amber" id="batchMed">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-body">
+              <span class="kpi-label">Avg Risk Probability</span>
+              <strong class="kpi-value text-teal" id="batchAvg">0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Cohort Risk Probability Distribution</h3>
+              <p id="batchDistMeta">Distribution across 10 probability buckets.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="downloadBatchBtn">Export Screened CSV</button>
+          </div>
+          <div id="batchHistogram" class="histogram-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Prioritized Student Watchlist</h3>
+              <p>Sorted by highest predicted dropout risk first.</p>
+            </div>
+            <div class="filter-pills">
+              <button class="filter-pill active" data-filter="all">All</button>
+              <button class="filter-pill" data-filter="high">High Risk</button>
+              <button class="filter-pill" data-filter="medium">Moderate</button>
+              <button class="filter-pill" data-filter="low">Low</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Program</th>
+                  <th>Attendance</th>
+                  <th>Final GPA</th>
+                  <th>Stress</th>
+                  <th>Job Hrs</th>
+                  <th>Risk Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: MODEL INSIGHTS ==================== -->
+    <section class="page" id="page-insights">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Evaluation &amp; Explainability</span>
+          <h2>Model Insights &amp; Algorithm Comparison</h2>
+          <p>Compare all 8 classifiers on 5-fold cross-validation and hold-out test metrics — toggle Full vs. Early-Warning mode above to inspect the impact of Final GPA.</p>
+        </div>
+      </div>
+
+      <!-- Plain-English Decision Banner -->
+      <div class="compare-banner">
+        <div class="compare-card lr">
+          <span class="winner-pill teal">Best Safety Net</span>
+          <h3>Logistic Regression</h3>
+          <p>Simple, fast, and easy to explain. Catches the highest share of real dropouts (high Recall) and achieves the top ROC-AUC score.</p>
+          <div class="mini-stats">
+            <span>ROC-AUC <strong id="insightLrAuc">—</strong></span>
+            <span>Recall <strong id="insightLrRecall">—</strong></span>
+            <span>Tuned F1 <strong id="insightLrTunedF1">—</strong></span>
+          </div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="compare-card gb">
+          <span class="winner-pill navy">Best Balance</span>
+          <h3>Gradient Boosting</h3>
+          <p>Strong out-of-the-box balance with fewer false alarms (higher Precision &amp; F1). Ideal when advisor capacity is limited.</p>
+          <div class="mini-stats">
+            <span>ROC-AUC <strong id="insightGbAuc">—</strong></span>
+            <span>Precision <strong id="insightGbPrec">—</strong></span>
+            <span>F1 Score <strong id="insightGbF1">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leakage Comparison Callout -->
+      <div class="leakage-callout">
+        <div class="leakage-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <strong>Data Leakage Check — Final GPA Impact:</strong>
+          <span id="leakageSummary">Comparing Full Model vs. Early-Warning Model…</span>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Classification Leaderboard</h3>
+            <p id="leaderboardSubtitle">8 models evaluated on stratified 5-fold CV + 20% test split.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table sortable" id="leaderboardTable">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th data-sort="cv_roc_auc">CV ROC-AUC</th>
+                <th data-sort="cv_f1">CV F1</th>
+                <th data-sort="accuracy">Accuracy</th>
+                <th data-sort="precision">Precision</th>
+                <th data-sort="recall">Recall</th>
+                <th data-sort="f1">F1</th>
+                <th data-sort="roc_auc">ROC-AUC</th>
+                <th data-sort="pr_auc">PR-AUC</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROC + Confusion Matrix -->
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>ROC Curve Comparison</h3>
+              <p>Hover a model name below to spotlight its curve.</p>
+            </div>
+          </div>
+          <div id="rocChartWrap" class="roc-wrap"></div>
+          <div id="rocLegend" class="roc-legend"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Interactive Confusion Matrix</h3>
+              <p>Switch models to inspect real counts on the 20% test set.</p>
+            </div>
+          </div>
+          <div id="cmTabs" class="cm-tabs"></div>
+          <div id="cmGrid" class="cm-grid"></div>
+          <p id="cmExplain" class="cm-explain"></p>
+        </div>
+      </div>
+
+      <!-- Feature Coefficients & GB Importance -->
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Logistic Regression Coefficients</h3>
+              <p>Red pushes dropout risk UP; teal lowers dropout risk.</p>
+            </div>
+          </div>
+          <div id="globalCoefBars" class="diverging-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Gradient Boosting Feature Importance</h3>
+              <p>Share of predictive power across tree splits.</p>
+            </div>
+          </div>
+          <div id="gbImportanceBars" class="bars-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: UPLOAD DATA & RETRAIN ==================== -->
+    <section class="page" id="page-retrain">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Live ML Pipeline</span>
+          <h2>Upload Your Dataset &amp; Retrain</h2>
+          <p>Plug in your exact exported <code>df_clean</code> CSV from Jupyter to retrain every algorithm and update the entire web app live.</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Step 1: Export from Jupyter</h3>
+              <p>Run this one line in your <code>drop_out_student.ipynb</code> notebook:</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="copySnippetBtn">Copy Code</button>
+          </div>
+          <pre class="code-box"><code id="jupyterSnippet">df_clean.to_csv("students.csv", index=False)</code></pre>
+          <div class="schema-box">
+            <h4>Required Columns (18 total):</h4>
+            <div class="schema-chips">
+              <span>age_at_enrollment</span><span>gender</span><span>international</span><span>scholarship</span>
+              <span>program</span><span>high_school_gpa</span><span>admission_score</span><span>attendance_pct</span>
+              <span>study_hours_week</span><span>part_time_job_hours</span><span>lms_logins_week</span><span>ai_tool_hours_week</span>
+              <span>stress_index</span><span>commute_km</span><span>financial_aid_usd_k</span><span>tuition_debt</span>
+              <span>final_gpa</span><span class="target-chip">dropout (0/1)</span>
+            </div>
+            <p class="field-hint"><code>student_id</code> is optional and automatically dropped during training.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Step 2: Upload &amp; Retrain Live</h3>
+              <p>Retrains both Full and Early-Warning models (~1–2 min for ~8,700 rows).</p>
+            </div>
+          </div>
+          <div class="dropzone compact" id="retrainDropzone">
+            <input type="file" id="retrainFileInput" accept=".csv" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M24 34V14m0 0l-7 7m7-7l7 7" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="8" y="34" width="32" height="6" rx="3" />
+              </svg>
+            </div>
+            <h3>Drop <code>students.csv</code> to retrain</h3>
+            <p>or <button type="button" class="link-btn" id="retrainBrowseBtn">select CSV file</button></p>
+          </div>
+
+          <div class="stepper hidden" id="retrainStepper">
+            <div class="step-item active" data-step="1"><span class="step-circle"></span>Validating CSV schema &amp; target values</div>
+            <div class="step-item" data-step="2"><span class="step-circle"></span>Scaling numeric &amp; encoding categorical features</div>
+            <div class="step-item" data-step="3"><span class="step-circle"></span>Running 5-fold CV for Full &amp; Early-Warning models</div>
+            <div class="step-item" data-step="4"><span class="step-circle"></span>Updating live predictions &amp; charts</div>
+          </div>
+
+          <div id="retrainStatusMsg" class="status-banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Active Dataset Summary</h3>
+            <p>Live metadata of the model currently powering EduGuard AI.</p>
+          </div>
+        </div>
+        <div class="meta-grid" id="activeDatasetMeta"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>EduGuard AI</strong> &bull; Student Success &amp; Dropout Early-Warning Platform</span>
+      <span>Built with Python, Flask &amp; scikit-learn</span>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
