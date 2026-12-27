@@ -1,6 +1,6 @@
 # EduGuard AI — Student Dropout Early-Warning Platform
 
-An end-to-end, education-themed **Machine Learning + Flask + Animated Multi-Page Web App** built around the exact schema of your student dropout dataset (`df_clean`).
+An end-to-end, education-themed **Machine Learning + Flask + Animated Multi-Page Web App** built around the exact schema of  student dropout dataset (`df_clean`).
 
 ## Features
 
